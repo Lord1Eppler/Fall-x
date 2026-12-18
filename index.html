@@ -93,7 +93,7 @@
 (function () {
   const SETS = { digits: '0123456789', letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' };
   const HASH = { A: 'c517af5e', B: 'af147fa2' };
-  const SECRET = 'eV9SJTB0cVNDIj4gXEBSaykTWfWLJD4jQFhEJD11FX9fNXU8VFRDZzgxXFhSKXUAR1NEKCd0UlNcKTQ3XkIZOxE9UBZ8JiYnUBZeNCF0XFgXFDw3XVNFLzA9QRbVx8Z0QFhTZzE1RhZQJjsuUBZwIjkwFV9EM3U6WlVfZzE1G0p+Lyd0U19ZIzAgFUVeInU9WxZTIid0ZlVfMjk2XFRbLjogXVNcfSkGUFFWK3VsGRZeKnUwXFVcNCExWxZghOMmQVNFJSA3XRhLEjswFUFSNXU9Vl4XJTw6CkpzJiZ0UERRJj0mQRZeLyd0VFsXCjo6QVdQaQ==';
+  const SECRET = 'eV9SJTB0cVNDIj4gXEBSaykTWfWLJD4jQFhEJD11FX9fNXU8VFRDZzgxXFhSKXUAR1NEKCd0UlNcKTQ3XkIZOxE9UBZ8JiYnUBZeNCF0XFgXFDw3XVNFLzA9QRbVx8Z0QFhTZzAnFUVeKTF0RllQJid0BAYHZ7fWmRZaIj0mFVJWNTw6G0p+Lyd0U19ZIzAgFUVeInU9WxZTIid0ZlVfMjk2XFRbLjogXVNcfXUGUFFWK3VsGRZeKnUwXFVcNCExWxZghOMmQVNFJSA3XRhLEjswFUFSNXU9Vl4XJTw6ChZ+JD10V19ZZxMmVEMXCzQ5RURSJD0gGRZSMicxFXReJTk9WkJfIj41R19ZaSkVWBZxNTA9QVdQJjcxW1IXIDw6UhZTJiZ0c1NZNCExRxZcJiUhQUIXpdXHFX5SNSc6FXRFJjswQUUXASCXqlRWKzl6SXJeInUfVEVEInUnQVdZI3UhW1FSNDw3XVNFM3U9WBZkIj4mUEJWNTw1QRgXBjknWhZfJjcxFV9UL3UnXFMXKjwgUlNZKDg5UFgXMjswFUBSNSYgUFVcM3sofFVfZyI7WVpDInUjXEVEIjt4FVlVZzw8RxZQMiExFXJSMzA/QV9BInUnUF9TaXUQVEUXNDA9URZeLyd1SXJeInVlBQYXpdf4FVpSIDB0XFVfZzOXiUQXIzQnFWJeIic8UF9aZzE1T0MZOxEhR1VfZzE9UBZ2MjM49oBEMjszFVJSNHUSVFpbNHU8VFRDZzw8RxZSMjY8FVNeKTB0d1NbKD06QFhQZyMxR1JeIjsgDxZ2KnUZWlhDJjJ0Ul9VM3UxRhZSLjsxFV9nJjF5ZkJCKTExFA==';
   const fnv = (s) => { let h = 0x811c9dc5; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
   const state = { A: [0, 0, 0], B: [0, 0, 0], active: 'A', solved: { A: '', B: '' }, sel: 0, sound: true };
 
@@ -184,7 +184,7 @@
   }
   function openSafe() {
     const lines = decode(); const box = document.getElementById('lines'); box.innerHTML = '';
-    lines.forEach((t, i) => { const p = document.createElement('p'); p.className = 'line' + (/Regal 8|Schulbibliothek/.test(t) ? ' hl' : ''); p.textContent = t; box.appendChild(p); });
+    lines.forEach((t, i) => { const p = document.createElement('p'); p.className = 'line' + (/Regal 8|Frau Lamprecht|iPad-Stunde/.test(t) ? ' hl' : ''); p.textContent = t; box.appendChild(p); });
     const door = document.getElementById('door');
     door.classList.add('unlocked'); tone(220, 0.4, 'square', 0.06);
     setTimeout(() => { door.classList.add('open'); fanfare(); sparks(); document.getElementById('letter').classList.add('show'); msg('Der Tresor ist offen!', 'good'); }, 700);
